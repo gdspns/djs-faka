@@ -579,6 +579,16 @@ watch(
   { deep: true }
 )
 
+// 切换页面时清空菜单搜索：浏览器可能把账号自动填进搜索框，导致侧边栏被过滤成“未找到匹配的菜单项”
+watch(
+  () => route.path,
+  () => {
+    if (navSearch.value) {
+      navSearch.value = ''
+    }
+  }
+)
+
 const normalizedSearch = computed(() => navSearch.value.trim().toLowerCase())
 const dashboardNavLabel = computed(() => t('admin.navItems.dashboard'))
 
@@ -772,6 +782,11 @@ onBeforeUnmount(() => {
         <div v-if="!sidebarCollapsed" class="px-3 pb-2">
           <Input
             v-model="navSearch"
+            type="search"
+            name="admin-nav-search"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
             class="h-8 text-xs"
             :placeholder="t('admin.navSearch.placeholder')"
           />
@@ -876,6 +891,11 @@ onBeforeUnmount(() => {
           <div class="px-3 pb-2">
             <Input
               v-model="navSearch"
+              type="search"
+              name="admin-nav-search"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
               class="h-8 text-xs"
               :placeholder="t('admin.navSearch.placeholder')"
             />
