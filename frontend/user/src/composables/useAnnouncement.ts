@@ -1,3 +1,6 @@
+import { computed, ref } from 'vue'
+import { useAppStore } from '../stores/app'
+
 const DISMISS_KEY = 'announcement_dismiss'
 const SESSION_KEY = 'announcement_closed'
 
@@ -78,4 +81,29 @@ export function useAnnouncement() {
   }
 
   return { shouldShow, dismissForever, dismissToday, closeForSession }
+}
+
+/**
+ * 首页公告卡的共享状态：只有首页展示，关闭后本次会话不再出现。
+ * 后台在「首页公告」里改了内容（version 变化）会重新展示。
+ */
+export function useHomeAnnouncement() {
+  const appStore = useAppStore()
+  const { shouldShow, closeForSession } = useAnnouncement()
+  const dismissed = ref(false)
+
+  const homeAnnouncement = computed<HomeAnnouncement | null>(() => {
+    if (dismissed.value) return null
+    const announcement = appStore.config?.announcement as unknown as HomeAnnouncement | undefined
+    if (!announcement || !announcement.version) return null
+    return shouldShow(announcement) ? announcement : null
+  })
+
+  const dismissAnnouncement = () => {
+    const current = homeAnnouncement.value
+    if (current) closeForSession(current.version)
+    dismissed.value = true
+  }
+
+  return { homeAnnouncement, dismissAnnouncement }
 }

@@ -1,5 +1,10 @@
 <template>
   <div class="min-h-screen pb-16 pt-[88px] text-foreground">
+    <!-- 首页公告卡：只在首页展示，位于商品货架之上 -->
+    <div v-if="homeAnnouncement" class="mx-auto w-full max-w-[1160px] px-3 pb-4 pt-4 sm:px-6">
+      <AnnouncementBanner :announcement="homeAnnouncement" @dismiss="dismissAnnouncement" />
+    </div>
+
     <!-- 命令搜索中枢 + Bento 精选展位（真实 Banner / 真实公告动态） + 实时商品货架 -->
     <AtelierCatalog
       :layout="isListMode ? 'list' : 'grid'"
@@ -157,13 +162,6 @@
         </section>
       </template>
     </AtelierCatalog>
-
-    <AnnouncementModal
-      v-if="activeAnnouncement"
-      :announcement="activeAnnouncement"
-      :visible="announcementVisible"
-      @update:visible="announcementVisible = $event"
-    />
   </div>
 </template>
 
@@ -179,11 +177,12 @@ import { useNavConfig } from '../../composables/useNavConfig'
 import { useFooterConfig } from '../../composables/useFooterConfig'
 import { usePageSeo } from '../../composables/usePageSeo'
 import { useAppStore } from '../../stores/app'
-import { useAnnouncement, type HomeAnnouncement } from '../../composables/useAnnouncement'
 import AtelierCatalog from './components/AtelierCatalog.vue'
-import AnnouncementModal from '../../components/AnnouncementModal.vue'
+import AnnouncementBanner from '../../components/AnnouncementBanner.vue'
+import { useHomeAnnouncement } from '../../composables/useAnnouncement'
 
 const { t } = useI18n()
+const { homeAnnouncement, dismissAnnouncement } = useHomeAnnouncement()
 const { getLocalizedText } = useLocalized()
 const appStore = useAppStore()
 const route = useRoute()
@@ -193,9 +192,6 @@ const { brandSiteName } = useFooterConfig()
 const latestSectionVisible = computed(() => blogEnabled.value || noticeEnabled.value)
 
 const posts = ref<any[]>([])
-const { shouldShow } = useAnnouncement()
-const activeAnnouncement = ref<HomeAnnouncement | null>(null)
-const announcementVisible = ref(false)
 
 const {
   banners,
@@ -248,18 +244,10 @@ const loadLatestPosts = async () => {
   }
 }
 
-const showAnnouncementIfNeeded = () => {
-  const announcement = appStore.config?.announcement as HomeAnnouncement | undefined
-  if (announcement && shouldShow(announcement)) {
-    activeAnnouncement.value = announcement
-    announcementVisible.value = true
-  }
-}
-
+// 公告统一由 App.vue 的首页顶部横幅（AnnouncementBanner）展示，首页不再弹窗
 onMounted(async () => {
   await appStore.loadConfig()
   await Promise.all([loadBanners(), loadLatestPosts()])
-  showAnnouncementIfNeeded()
 })
 
 onUnmounted(() => {
