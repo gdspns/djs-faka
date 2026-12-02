@@ -95,7 +95,7 @@
     <!-- 首页公告：只在首页顶部（商品区之上）展示，其他页面不显示 -->
     <div v-if="homeAnnouncement" class="relative z-10" :class="announcementSpacingClass">
       <div class="container mx-auto px-4">
-        <AnnouncementBanner :announcement="homeAnnouncement" @dismiss="dismissAnnouncement" />
+        <AnnouncementBanner :announcement="homeAnnouncement" />
       </div>
     </div>
 
@@ -204,7 +204,7 @@ const postTypeLabel = (post: { type?: string }) => (post.type === 'notice' ? t('
 const bannerSizeClass = 'h-48 rounded-[22px] md:h-64 md:rounded-[28px] lg:h-80'
 
 // ==================== 首页公告卡 ====================
-const { homeAnnouncement, dismissAnnouncement } = useHomeAnnouncement()
+const { homeAnnouncement } = useHomeAnnouncement()
 
 // 有 hero 时公告跟在 hero 后面；没有 hero 时公告自己顶开固定导航栏的高度
 const announcementSpacingClass = computed(() => (showHeroSection.value ? 'pt-5 lg:pt-6' : 'pt-24'))

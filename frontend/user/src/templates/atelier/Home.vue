@@ -2,7 +2,7 @@
   <div class="min-h-screen pb-16 pt-[88px] text-foreground">
     <!-- 首页公告卡：只在首页展示，位于商品货架之上 -->
     <div v-if="homeAnnouncement" class="mx-auto w-full max-w-[1160px] px-3 pb-4 pt-4 sm:px-6">
-      <AnnouncementBanner :announcement="homeAnnouncement" @dismiss="dismissAnnouncement" />
+      <AnnouncementBanner :announcement="homeAnnouncement" />
     </div>
 
     <!-- 命令搜索中枢 + Bento 精选展位（真实 Banner / 真实公告动态） + 实时商品货架 -->
@@ -182,7 +182,7 @@ import AnnouncementBanner from '../../components/AnnouncementBanner.vue'
 import { useHomeAnnouncement } from '../../composables/useAnnouncement'
 
 const { t } = useI18n()
-const { homeAnnouncement, dismissAnnouncement } = useHomeAnnouncement()
+const { homeAnnouncement } = useHomeAnnouncement()
 const { getLocalizedText } = useLocalized()
 const appStore = useAppStore()
 const route = useRoute()

@@ -2,17 +2,13 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import DOMPurify from 'dompurify'
-import { AlertTriangle, CheckCircle2, Info, Megaphone, X } from 'lucide-vue-next'
+import { AlertTriangle, CheckCircle2, Info, Megaphone } from 'lucide-vue-next'
 import { useLocalized } from '../composables/useProduct'
 import { processHtmlForDisplay } from '../utils/content'
 import type { HomeAnnouncement } from '../composables/useAnnouncement'
 
 const props = defineProps<{
   announcement: HomeAnnouncement
-}>()
-
-const emit = defineEmits<{
-  dismiss: []
 }>()
 
 const { t } = useI18n()
@@ -49,8 +45,6 @@ const theme = computed(() => {
       return { icon: Megaphone, iconWrap: 'bg-primary-soft text-primary' }
   }
 })
-
-const close = () => emit('dismiss')
 </script>
 
 <template>
@@ -59,20 +53,10 @@ const close = () => emit('dismiss')
       <component :is="theme.icon" class="h-4 w-4" aria-hidden="true" />
     </span>
 
-    <div class="min-w-0 flex-1 pr-6">
+    <div class="min-w-0 flex-1">
       <p class="ann-card__title text-[13px] font-semibold text-foreground">{{ t('nav.notice') }}</p>
       <div class="ann-card__body mt-1 text-[13px] leading-6 text-muted-foreground" v-html="body"></div>
     </div>
-
-    <button
-      type="button"
-      class="ann-card__close absolute right-2.5 top-2.5 rounded-md p-1 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      :aria-label="t('announcement.close')"
-      :title="t('announcement.close')"
-      @click="close"
-    >
-      <X class="h-3.5 w-3.5" aria-hidden="true" />
-    </button>
   </div>
 </template>
 

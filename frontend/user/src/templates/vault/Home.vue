@@ -5,7 +5,7 @@
 
     <!-- 首页公告卡：只在首页展示，位于商品列表之上 -->
     <div v-if="homeAnnouncement" class="mx-auto w-full max-w-[1180px] px-4 pt-4 sm:px-6">
-      <AnnouncementBanner :announcement="homeAnnouncement" @dismiss="dismissAnnouncement" />
+      <AnnouncementBanner :announcement="homeAnnouncement" />
     </div>
 
     <!-- ==================== 列表模式 ==================== -->
@@ -185,7 +185,7 @@ import AnnouncementBanner from '../../components/AnnouncementBanner.vue'
 import { useHomeAnnouncement } from '../../composables/useAnnouncement'
 
 const route = useRoute()
-const { homeAnnouncement, dismissAnnouncement } = useHomeAnnouncement()
+const { homeAnnouncement } = useHomeAnnouncement()
 const { t } = useI18n()
 const { getLocalizedText } = useLocalized()
 const appStore = useAppStore()
